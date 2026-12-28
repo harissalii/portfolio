@@ -1,6 +1,55 @@
 [
-  { "title": "Sample: Shop dashboard", "summary": "Sales and stock in one screen for a small online store.", "body": "Replace this with the problem you were solving.\n\nThen say what you built, the hard part, and the result.", "image": "/uploads/shop.png", "alt": "Dashboard with a sales chart and stock list", "tags": ["React", "Node.js"], "live": "https://example.com", "code": "https://github.com/your-username" },
-  { "title": "Sample: Booking app", "summary": "Appointment booking with reminders for a local clinic.", "body": "Describe the users, the constraints and what you shipped.", "image": "/uploads/booking.png", "alt": "Weekly calendar with booked time slots", "tags": ["Next.js", "PostgreSQL"], "live": "https://example.com", "code": "" },
-  { "title": "Sample: Docs search", "summary": "Instant search across a few thousand documentation pages.", "body": "Explain how it works and how fast it is.", "image": "/uploads/search.png", "alt": "Search box above a list of highlighted results", "tags": ["TypeScript", "Node.js"], "live": "", "code": "https://github.com/your-username" },
-  { "title": "Sample: Status page", "summary": "Uptime checks and incident notes for a set of services.", "body": "What did you monitor, and how did it help?", "image": "/uploads/status.png", "alt": "Rows of green uptime bars", "tags": ["Python"], "live": "", "code": "https://github.com/your-username" }
+  {
+    "title": "Coming soon: E-commerce store",
+    "summary": "Placeholder for an online store project.",
+    "body": "This is a placeholder. A real project will replace it, with the problem, what was built and the result.",
+    "image": "/uploads/shop.png",
+    "alt": "Placeholder artwork of a sales chart",
+    "tags": [
+      "React",
+      "Node.js",
+      "MongoDB"
+    ],
+    "live": "",
+    "code": ""
+  },
+  {
+    "title": "Coming soon: AI agent integration",
+    "summary": "Placeholder for a business workflow run by an AI agent.",
+    "body": "This is a placeholder. A real project will replace it, with the problem, what was built and the result.",
+    "image": "/uploads/search.png",
+    "alt": "Placeholder artwork of a search screen",
+    "tags": [
+      "AI agents",
+      "API integrations"
+    ],
+    "live": "",
+    "code": ""
+  },
+  {
+    "title": "Coming soon: Backend system",
+    "summary": "Placeholder for an API and database project.",
+    "body": "This is a placeholder. A real project will replace it, with the problem, what was built and the result.",
+    "image": "/uploads/status.png",
+    "alt": "Placeholder artwork of status bars",
+    "tags": [
+      "Node.js",
+      "MySQL"
+    ],
+    "live": "",
+    "code": ""
+  },
+  {
+    "title": "Coming soon: Automation build",
+    "summary": "Placeholder for a robotics or automation project.",
+    "body": "This is a placeholder. A real project will replace it, with the problem, what was built and the result.",
+    "image": "/uploads/booking.png",
+    "alt": "Placeholder artwork of a grid",
+    "tags": [
+      "C++",
+      "Robotics and automation"
+    ],
+    "live": "",
+    "code": ""
+  }
 ]

@@ -1,27 +1,64 @@
 {
-  "name": "Your Name",
-  "role": "Full-stack web developer",
-  "tagline": "I build fast, accessible web apps, from the database to the last pixel.",
-  "about": "This is your introduction. Say what you build, who you build it for, and what you care about when you do it.\n\nTwo short paragraphs are plenty. Edit this text in your content editor under Profile.",
-  "location": "Your city",
-  "email": "you@example.com",
-  "availability": "Open to new roles",
-  "github": "https://github.com/your-username",
-  "linkedin": "https://www.linkedin.com/in/your-username",
+  "name": "Muhammad Haris",
+  "role": "Full stack developer",
+  "tagline": "I build e-commerce websites and business systems, connected with AI agents and APIs.",
+  "about": "I'm an Electronics Engineering student specializing in robotics and automation, and a freelance full stack developer. I build e-commerce websites, business systems with AI agents and API integrations, and the backends behind them.\n\nI'm still learning and improving with every project. I'm looking for freelance work, internships and people to collaborate with.",
+  "location": "Hyderabad, Sindh",
+  "email": "harisshaider007@gmail.com",
+  "availability": "Open to freelance work, internships and collaborations",
+  "github": "https://github.com/harissalii",
+  "linkedin": "https://www.linkedin.com/in/muhammad-haris-231275325",
   "resume": "/uploads/resume.pdf",
-  "featured": "Sample: Shop dashboard",
+  "featured": "Coming soon: E-commerce store",
   "siteUrl": "",
   "warmLight": "#ffb454",
   "coolLight": "#3cc7c0",
   "turnstileSiteKey": "",
   "skills": [
-    { "group": "Front end", "items": ["HTML", "CSS", "TypeScript", "React", "Next.js"] },
-    { "group": "Back end", "items": ["Node.js", "Python", "PostgreSQL", "REST APIs"] },
-    { "group": "Tools", "items": ["Git", "Docker", "Playwright", "Figma"] }
+    {
+      "group": "Front end",
+      "items": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React"
+      ]
+    },
+    {
+      "group": "Back end and data",
+      "items": [
+        "Node.js",
+        "Python",
+        "PHP",
+        "C++",
+        "MongoDB",
+        "MySQL",
+        "API integrations"
+      ]
+    },
+    {
+      "group": "Automation and tools",
+      "items": [
+        "AI agents",
+        "Robotics and automation",
+        "GitHub Actions",
+        "Figma",
+        "VS Code"
+      ]
+    }
   ],
   "experience": [
-    { "title": "Web developer", "place": "Company name", "period": "2024 to now", "summary": "What you owned there and one result you can put a number on." },
-    { "title": "Junior developer", "place": "Earlier company", "period": "2022 to 2024", "summary": "What you shipped and what you learned." },
-    { "title": "Degree or course", "place": "School name", "period": "2018 to 2022", "summary": "A project or subject worth mentioning." }
+    {
+      "title": "Freelance full stack developer",
+      "place": "Self-employed",
+      "period": "Current",
+      "summary": "E-commerce websites, business systems with AI agents and API integrations, and backend work."
+    },
+    {
+      "title": "Electronics Engineering degree",
+      "place": "specializing in robotics and automation",
+      "period": "In progress",
+      "summary": "Studying electronics alongside building for the web."
+    }
   ]
 }
