@@ -173,3 +173,29 @@ test('security headers are sent', async () => {
   const res = await fetch(base);
   for (const h of ['content-security-policy', 'x-frame-options', 'referrer-policy', 'x-content-type-options']) assert.ok(res.headers.get(h), h);
 });
+
+test('clock and calendar show the owner\'s time zone and today', async () => {
+  const page = await open();
+  const now = new Date();
+  const day = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', day: 'numeric' }).format(now);
+  const hour = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', hourCycle: 'h23' }).format(now);
+  assert.match(await page.locator('.digital').textContent(), new RegExp(`^${hour}:\\d\\d:\\d\\d$`));
+  assert.equal(await page.locator('.calendar [aria-current="date"]').textContent(), day);
+  await page.close();
+});
+
+test('quotes can be stepped through and motion can be paused', async () => {
+  const page = await open();
+  const first = await page.locator('.quote blockquote').textContent();
+  await page.getByRole('button', { name: 'Next line' }).click();
+  assert.notEqual(await page.locator('.quote blockquote').textContent(), first);
+  await page.getByRole('button', { name: 'Pause motion' }).click();
+  assert.equal(await page.locator('html').getAttribute('data-motion'), 'off');
+  const frame = () => page.locator('canvas.web').evaluate((c) => c.toDataURL());
+  const a = await frame();
+  await page.waitForTimeout(400);
+  assert.equal(await frame(), a, 'web stands still when paused');
+  await page.reload();
+  assert.equal(await page.locator('html').getAttribute('data-motion'), 'off', 'choice is remembered');
+  await page.close();
+});

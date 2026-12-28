@@ -11,8 +11,8 @@
   "resume": "/uploads/resume.pdf",
   "featured": "Coming soon: E-commerce store",
   "siteUrl": "",
-  "warmLight": "#ffb454",
-  "coolLight": "#3cc7c0",
+  "warmLight": "#ff3048",
+  "coolLight": "#3d7bff",
   "turnstileSiteKey": "",
   "skills": [
     {
@@ -59,6 +59,37 @@
       "place": "specializing in robotics and automation",
       "period": "In progress",
       "summary": "Studying electronics alongside building for the web."
+    }
+  ],
+  "photo": "",
+  "timezone": "Asia/Karachi",
+  "quotes": [
+    "Every system is a web. Pull one thread and watch what moves.",
+    "Small strands, tied well, hold a lot of weight.",
+    "Ship it, watch it, mend it, spin it again.",
+    "Still learning. Every project adds another thread."
+  ],
+  "tape": [
+    "Full stack",
+    "E-commerce",
+    "AI agents",
+    "API integrations",
+    "Backend systems",
+    "Robotics",
+    "Automation"
+  ],
+  "services": [
+    {
+      "title": "Online stores",
+      "text": "E-commerce websites and the business model behind them, from product pages to orders."
+    },
+    {
+      "title": "Agents and integrations",
+      "text": "AI agents and APIs connected so routine business work runs with less manual effort."
+    },
+    {
+      "title": "Backend systems",
+      "text": "The data, logic and services that keep a product working behind the screen."
     }
   ]
 }
