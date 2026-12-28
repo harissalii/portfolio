@@ -117,11 +117,10 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 ${decor}
 ${nav(home)}
 <main id="main">${body}</main>
-<footer><p>${esc(site.name)}, ${esc(site.location || '')}</p><p>${link(site.github, 'GitHub', '', 'github')}${link(site.linkedin, 'LinkedIn', '', 'linkedin')}</p></footer>
+<footer><p>${esc(site.name)}, ${esc(site.location || '')}</p><p class="credits">Art: <a href="https://www.figma.com/community/file/1198749693280469639" ${ext}>Lorelei by Lisa Wischofsky</a> (CC0). Icons: Lorc and Delapouite, <a href="https://game-icons.net" ${ext}>game-icons.net</a> (<a href="https://creativecommons.org/licenses/by/3.0/" ${ext}>CC BY 3.0</a>).</p><p>${link(site.github, 'GitHub', '', 'github')}${link(site.linkedin, 'LinkedIn', '', 'linkedin')}</p></footer>
 <div class="toast" role="alert" hidden><p></p><button type="button">Try again</button></div>
 </body></html>`;
 
-const featured = projects.find((p) => p.title === site.featured) || projects[0];
 const allTags = [...new Set(projects.flatMap((p) => p.tags))].sort();
 const card = (p, i) => `<li class="card glass"${i >= 9 ? ' hidden' : ''} data-tags="${esc(p.tags.join('|'))}" data-text="${esc(`${p.title} ${p.summary} ${p.tags.join(' ')}`.toLowerCase())}">
 ${media(p)}<h3><a href="/projects/${p.slug}/" data-track="project:${p.slug}">${esc(p.title)}</a></h3><p>${esc(p.summary)}</p>${tags(p.tags)}</li>`;
@@ -133,32 +132,34 @@ const quotes = list(site.quotes);
 const services = list(site.services);
 const allSkills = list(site.skills).flatMap((g) => list(g.items));
 const fileGroup = (title, rows) => `<div class="file-group"><h3>${title}</h3><ul>${rows.filter((r) => r[1]).map(([k, v]) => `<li><span>${k}</span> ${esc(v)}</li>`).join('')}</ul></div>`;
-const portrait = `<div class="portrait"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="82"/><path d="${[...Array(16)].map((_, i) => { const a = (i * Math.PI) / 8; return `M${(100 + 70 * Math.cos(a)).toFixed(1)} ${(100 + 70 * Math.sin(a)).toFixed(1)}L${(100 + 99 * Math.cos(a)).toFixed(1)} ${(100 + 99 * Math.sin(a)).toFixed(1)}`; }).join('')}"/></svg>
-<div class="orbiter" aria-hidden="true">${spider}</div>
-<div class="face">${photo ? `<img src="${photo}" width="640" height="640" alt="Portrait of ${esc(site.name)}">` : `<span aria-hidden="true">${esc(initials)}</span>`}</div></div>`;
+const ICONS = ['design', 'store', 'agent', 'robot', 'web'];
+const icon = (name, cls = '') => `<img class="${cls}" src="/art/${ICONS.includes(name) ? name : 'web'}.svg" width="512" height="512" alt="" loading="lazy">`;
+const threadId = projects.length ? 'do' : 'work';
+const threads = services.length ? `<section id="${threadId}" class="select" aria-labelledby="do-h"><h2 id="do-h">Choose a thread</h2>
+<div class="select-box"><div class="picks" role="group" aria-label="What I do">${services.map((x, i) => `<button type="button" aria-pressed="${i === 0}" data-pick="${i}">${icon(x.icon)}<span>${esc(x.title)}</span></button>`).join('')}</div>
+<div class="panels">${services.map((x, i) => `<article class="panel" data-panel="${i}">${icon(x.icon, 'big')}<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${tags(list(x.tags))}</div></article>`).join('')}</div></div></section>` : '';
+const art = photo || '/art/portrait.svg';
 
 const home = `
 <section class="hero" aria-labelledby="name">
 <canvas class="web" aria-hidden="true"></canvas>
-<div class="hero-text"><h1 id="name">${site.name.split(/\s+/).map((w) => `<span class="word">${esc(w)}</span>`).join(' ')}</h1><p class="role">${esc(site.role)}</p><p class="tagline">${esc(site.tagline)}</p>
-<p class="actions"><a class="btn" href="#contact">Get in touch</a>${link(site.github, 'GitHub', 'btn ghost', 'github')}${link(site.linkedin, 'LinkedIn', 'btn ghost', 'linkedin')}</p>
-${site.availability ? `<p class="status">${esc(site.availability)}</p>` : ''}</div>
-<div class="hero-side">${portrait}
-${featured ? `<article class="feature glass">${media(featured, { eager: true, sizes: '160px' })}<div><h2><a href="/projects/${featured.slug}/" data-track="project:${featured.slug}">${esc(featured.title)}</a></h2><p>${esc(featured.summary)}</p></div></article>` : ''}</div>
+<img class="hang" src="/art/hanging.svg" width="512" height="512" alt="">
+<p class="socials">${link(site.github, 'GitHub', '', 'github')}${link(site.linkedin, 'LinkedIn', '', 'linkedin')}${site.email ? `<a href="mailto:${esc(site.email)}">Email</a>` : ''}</p>
+<div class="hero-text"><h1 id="name"><span class="word">I am</span> <span class="word">${esc(site.shortName || site.name)}</span></h1><p class="role">${esc(site.role)}</p>
+<p class="actions"><a class="btn" href="#contact">Get in touch</a>${resume ? `<a class="btn ghost" href="${resume}" data-track="resume">Resume</a>` : ''}</p></div>
+<div class="art${photo ? ' photo' : ''}"><img src="${art}" width="${photo ? 640 : 980}" height="${photo ? 640 : 1180}" alt="${photo ? `Portrait of ${esc(site.name)}` : 'Illustrated portrait in dark round glasses'}" fetchpriority="high"></div>
+<ul class="facts">${list(site.facts).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
 </section>
 ${tapeWords.length ? `<div class="tapes">${tapeRow('one', tapeWords)}${quotes.length ? tapeRow('two', quotes) : ''}</div>` : ''}
-<section id="about" class="about glass" aria-labelledby="about-h"><h2 id="about-h">About</h2>
-<div class="prose">${paragraphs(site.about)}</div>
-<div class="file">${fileGroup('Profile', [['Name', site.name], ['Based in', site.location]])}${fileGroup('Work', [['Role', site.role], ['Focus', services.map((x) => x.title).join(', ')]])}${fileGroup('Status', [['Now', site.availability]])}</div></section>
-${services.length ? `<section class="services" aria-labelledby="do-h"><h2 id="do-h">What I do</h2><ul>${services.map((x) => `<li class="glass">${spider}<h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ul></section>` : ''}
-<section id="work" aria-labelledby="work-h"><h2 id="work-h">Work</h2>
+<section id="about" class="about" aria-labelledby="about-h"><h2 id="about-h"><span>Designer</span> <span>&amp; Developer</span></h2>${site.about ? `<div class="prose">${paragraphs(site.about)}</div>` : ''}</section>
+${threads}
+${projects.length ? `<section id="work" aria-labelledby="work-h"><h2 id="work-h">Work</h2>
 <div class="filters" hidden><label>Search projects<input type="search" id="q" autocomplete="off"></label>
 <div class="chips" role="group" aria-label="Filter by technology"><button type="button" aria-pressed="true" data-tag="">All</button>${allTags.map((t) => `<button type="button" aria-pressed="false" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>
 <p class="count" role="status"></p>
 <ul class="grid">${projects.map(card).join('')}</ul>
 <div class="empty glass"${projects.length ? ' hidden' : ''}><p>${projects.length ? 'No projects match that search.' : 'No projects yet. Add one in the content editor.'}</p>${projects.length ? '<button type="button" class="btn ghost" id="reset">Show all projects</button>' : ''}</div>
-<button type="button" class="btn ghost more" hidden>Load more</button></section>
-
+<button type="button" class="btn ghost more" hidden>Load more</button></section>` : ''}
 ${allSkills.length ? `<section class="skillweb" aria-labelledby="skills-h"><h2 id="skills-h">Skills</h2>
 <div class="orbit">${[allSkills.slice(0, 7), allSkills.slice(7)].map((ring, i) => `<ul class="orbit-ring r${i + 1}">${ring.map((t) => `<li><span>${esc(t)}</span></li>`).join('')}</ul>`).join('')}<div class="core" aria-hidden="true">${spider}</div></div>
 <dl class="skills">${list(site.skills).map((g) => `<div class="glass"><dt>${esc(g.group)}</dt><dd>${tags(list(g.items))}</dd></div>`).join('')}</dl></section>` : ''}
@@ -227,5 +228,6 @@ for (const file of ['app.js', 'theme.js']) {
   const js = await readFile(path.join(root, 'src', file), 'utf8');
   await write(file, js.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//')).join('\n'));
 }
+await cp(path.join(root, 'src/art'), path.join(out, 'art'), { recursive: true });
 await cp(path.join(root, 'src/fonts'), path.join(out, 'fonts'), { recursive: true });
 console.log(`Built ${urls.length + 1} pages (${(await stat(path.join(out, 'index.html'))).size} bytes of home page).`);

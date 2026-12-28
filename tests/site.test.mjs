@@ -199,3 +199,15 @@ test('quotes can be stepped through and motion can be paused', async () => {
   assert.equal(await page.locator('html').getAttribute('data-motion'), 'off', 'choice is remembered');
   await page.close();
 });
+
+test('front introduces the owner, and threads can be chosen', async () => {
+  const page = await open();
+  assert.match(await page.locator('h1').textContent(), /I am\s+Haris/);
+  assert.equal(await page.locator('.hero .card, .feature').count(), 0, 'no project card on the front');
+  assert.equal(await page.locator('.socials a[href^="mailto:"]').count(), 1);
+  assert.equal(await page.locator('.panel:visible').count(), 1);
+  await page.getByRole('button', { name: 'Automation' }).click();
+  assert.equal(await page.locator('.panel:visible h3').textContent(), 'Automation');
+  assert.equal((await page.request.get(base + '/art/portrait.svg')).status(), 200);
+  await page.close();
+});

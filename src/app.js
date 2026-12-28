@@ -166,6 +166,15 @@
   const seen = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('seen'); }), { threshold: 0.05 });
   $$('section').forEach((s) => seen.observe(s));
 
+  // Choose a thread
+  const picks = $$('[data-pick]');
+  const choosePick = (n) => {
+    picks.forEach((p) => p.setAttribute('aria-pressed', p.dataset.pick === n));
+    $$('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== n; });
+  };
+  picks.forEach((p) => p.addEventListener('click', () => choosePick(p.dataset.pick)));
+  if (picks.length) choosePick('0');
+
   // Clock and calendar in the owner's time zone
   const clock = $('.clock');
   if (clock) {
@@ -215,7 +224,7 @@
     const SPOKES = 20, RINGS = 11;
     const height = new Float32Array(SPOKES * RINGS), speed = new Float32Array(SPOKES * RINGS);
     const jitter = Array.from({ length: SPOKES }, (_, s) => Math.sin(s * 12.9) * 0.09);
-    let w, h, cx, cy, step, warm, cool, ink, visible = true, frame = 0, last = 0, drip = 0;
+    let w, h, cx, cy, step, one, two, ink, visible = true, frame = 0, last = 0, drip = 0;
     const id = (r, s) => r * SPOKES + ((s + SPOKES) % SPOKES);
     const point = (r, s) => {
       const k = (s + SPOKES) % SPOKES;
@@ -225,13 +234,8 @@
     };
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      const paint = ctx.createRadialGradient(cx, cy, 0, cx, cy, RINGS * step);
-      paint.addColorStop(0, warm);
-      paint.addColorStop(0.55, cool);
-      paint.addColorStop(1, ink);
-      ctx.strokeStyle = paint;
-      ctx.lineWidth = 1;
-      ctx.globalAlpha = 0.5;
+      ctx.lineWidth = 1.2;
+      ctx.globalAlpha = 0.55;
       ctx.beginPath();
       for (let s = 0; s < SPOKES; s++) {
         ctx.moveTo(cx, cy);
@@ -245,7 +249,12 @@
           ctx.quadraticCurveTo((a[0] + b[0]) / 2 * 0.9 + cx * 0.1, (a[1] + b[1]) / 2 * 0.9 + cy * 0.1, ...b);
         }
       }
+      ctx.strokeStyle = one;
       ctx.stroke();
+      ctx.translate(3, 2);
+      ctx.strokeStyle = two;
+      ctx.stroke();
+      ctx.translate(-3, -2);
       ctx.fillStyle = ink;
       for (let r = 0; r < RINGS; r++) {
         for (let s = 0; s < SPOKES; s++) {
@@ -275,11 +284,11 @@
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const wide = w >= 1024;
-      cx = wide ? w * 0.73 : w * 0.5;
-      cy = wide ? h * 0.36 : h * 0.62;
+      cx = wide ? w * 0.72 : w * 0.5;
+      cy = wide ? h * 0.42 : h * 0.7;
       step = Math.max(w, h) / (RINGS * 1.35);
-      const css = getComputedStyle(root);
-      warm = css.getPropertyValue('--warm').trim(); cool = css.getPropertyValue('--cool').trim(); ink = css.getPropertyValue('--text').trim();
+      const css = getComputedStyle(canvas);
+      one = css.getPropertyValue('--strand-one').trim(); two = css.getPropertyValue('--strand-two').trim(); ink = css.getPropertyValue('--strand-dew').trim();
       draw();
     };
     const tick = (now) => {

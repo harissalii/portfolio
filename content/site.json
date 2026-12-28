@@ -1,15 +1,14 @@
 {
   "name": "Muhammad Haris",
-  "role": "Full stack developer",
+  "role": "Designer & Developer",
   "tagline": "I build e-commerce websites and business systems, connected with AI agents and APIs.",
-  "about": "I'm an Electronics Engineering student specializing in robotics and automation, and a freelance full stack developer. I build e-commerce websites, business systems with AI agents and API integrations, and the backends behind them.\n\nI'm still learning and improving with every project. I'm looking for freelance work, internships and people to collaborate with.",
+  "about": "",
   "location": "Hyderabad, Sindh",
   "email": "harisshaider007@gmail.com",
   "availability": "Open to freelance work, internships and collaborations",
   "github": "https://github.com/harissalii",
   "linkedin": "https://www.linkedin.com/in/muhammad-haris-231275325",
   "resume": "/uploads/resume.pdf",
-  "featured": "Coming soon: E-commerce store",
   "siteUrl": "",
   "warmLight": "#ff3048",
   "coolLight": "#3d7bff",
@@ -80,16 +79,49 @@
   ],
   "services": [
     {
+      "title": "Design",
+      "icon": "design",
+      "text": "Interfaces with a point of view: layout, type, colour and motion.",
+      "tags": [
+        "Figma",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
       "title": "Online stores",
-      "text": "E-commerce websites and the business model behind them, from product pages to orders."
+      "icon": "store",
+      "text": "E-commerce websites and the business model behind them, from product pages to orders.",
+      "tags": [
+        "React",
+        "Node.js",
+        "MongoDB"
+      ]
     },
     {
-      "title": "Agents and integrations",
-      "text": "AI agents and APIs connected so routine business work runs with less manual effort."
+      "title": "Agents and APIs",
+      "icon": "agent",
+      "text": "AI agents and integrations that take routine work off a business.",
+      "tags": [
+        "AI agents",
+        "API integrations",
+        "Python"
+      ]
     },
     {
-      "title": "Backend systems",
-      "text": "The data, logic and services that keep a product working behind the screen."
+      "title": "Automation",
+      "icon": "robot",
+      "text": "Robotics and automation, the specialization in my electronics degree.",
+      "tags": [
+        "C++",
+        "Robotics"
+      ]
     }
+  ],
+  "shortName": "Haris",
+  "facts": [
+    "Freelance",
+    "Robotics and automation",
+    "AI agents and APIs"
   ]
 }

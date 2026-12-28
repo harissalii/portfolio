@@ -32,7 +32,10 @@ content:
         fields:
           - { name: title, label: Title, type: string }
           - { name: text, label: Description, type: text }
-      - { name: featured, label: Featured project (exact title), type: string }
+          - { name: icon, label: "Icon: design, store, agent, robot or web", type: string }
+          - { name: tags, label: Tools, type: string, list: true }
+      - { name: shortName, label: "Name after I am", type: string }
+      - { name: facts, label: Three short facts under your portrait, type: string, list: true }
       - name: skills
         label: Skill groups
         type: object
