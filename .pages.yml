@@ -1,0 +1,60 @@
+# Form-based content editor: https://app.pagescms.org
+media:
+  input: content/uploads
+  output: /uploads
+  rename: safe
+
+content:
+  - name: profile
+    label: Profile
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - { name: name, label: Your name, type: string, required: true }
+      - { name: role, label: Role, type: string, required: true }
+      - { name: tagline, label: One-line pitch, type: text }
+      - { name: about, label: About (blank line between paragraphs), type: text }
+      - { name: location, label: Location, type: string }
+      - { name: availability, label: Availability (leave empty to hide), type: string }
+      - { name: email, label: Public email, type: string }
+      - { name: github, label: GitHub link, type: string }
+      - { name: linkedin, label: LinkedIn link, type: string }
+      - { name: resume, label: Resume (PDF), type: file }
+      - { name: featured, label: Featured project (exact title), type: string }
+      - name: skills
+        label: Skill groups
+        type: object
+        list: true
+        fields:
+          - { name: group, label: Group name, type: string }
+          - { name: items, label: Skills, type: string, list: true }
+      - name: experience
+        label: Experience and education
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: place, label: Company or school, type: string }
+          - { name: period, label: Years, type: string }
+          - { name: summary, label: What you did, type: text }
+      - { name: warmLight, label: "Main colour (like #ffb454)", type: string }
+      - { name: coolLight, label: "Second colour (like #3cc7c0)", type: string }
+      - { name: siteUrl, label: Site address (only if you use your own domain), type: string }
+      - { name: turnstileSiteKey, label: Turnstile site key (optional spam check), type: string }
+
+  - name: projects
+    label: Projects
+    type: file
+    path: content/projects.json
+    format: json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: summary, label: Short summary, type: text }
+      - { name: body, label: Case study (blank line between paragraphs), type: text }
+      - { name: image, label: Screenshot, type: image }
+      - { name: alt, label: Describe the screenshot, type: string }
+      - { name: tags, label: Technologies, type: string, list: true }
+      - { name: live, label: Live site link, type: string }
+      - { name: code, label: Code link, type: string }

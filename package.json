@@ -1,0 +1,17 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "build": "node --test tests/unit.test.mjs && node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "node --test tests/unit.test.mjs",
+    "test:site": "node --test tests/site.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0",
+    "sharp": "^0.35.0"
+  },
+  "devDependencies": { "playwright": "^1.63.0" }
+}
