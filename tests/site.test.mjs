@@ -16,10 +16,15 @@ before(async () => {
   // A copy of the content with 12 projects (one with a missing image) to exercise "Load more".
   tmp = await mkdtemp(path.join(os.tmpdir(), 'portfolio-'));
   await cp(path.join(root, 'content'), path.join(tmp, 'content'), { recursive: true });
-  const file = path.join(tmp, 'content/projects.json');
-  const projects = JSON.parse(await readFile(file, 'utf8'));
+  // Fixed test projects, so editing your own content never breaks the tests.
+  const sharp = createRequire(import.meta.url)('sharp');
+  await sharp({ create: { width: 1600, height: 1000, channels: 3, background: '#18263f' } }).png().toFile(path.join(tmp, 'content/uploads/test.png'));
+  const titles = [['Sample: Shop dashboard', ['React']], ['Sample: Booking app', ['Next.js']], ['Sample: Docs search', ['TypeScript']], ['Sample: Status page', ['Python']]];
+  const projects = titles.map(([title, tags]) => ({ title, tags, summary: 'Test project.', image: '/uploads/test.png' }));
   for (let i = 5; i <= 12; i++) projects.push({ title: `Extra project ${i}`, summary: 'Filler for the paging test.', tags: ['Go'], image: i === 5 ? '/uploads/missing.png' : '' });
-  await writeFile(file, JSON.stringify(projects));
+  await writeFile(path.join(tmp, 'content/projects.json'), JSON.stringify(projects));
+  const siteFile = path.join(tmp, 'content/site.json');
+  await writeFile(siteFile, JSON.stringify({ ...JSON.parse(await readFile(siteFile, 'utf8')), featured: titles[0][0], turnstileSiteKey: '' }));
   execFileSync('node', [path.join(root, 'scripts/build.mjs')], { env: { ...process.env, CONTENT_DIR: path.join(tmp, 'content'), OUT_DIR: path.join(tmp, 'dist') }, stdio: 'ignore' });
   server = await serve(path.join(tmp, 'dist'));
   base = `http://localhost:${server.address().port}`;
