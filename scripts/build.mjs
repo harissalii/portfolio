@@ -117,7 +117,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 ${decor}
 ${nav(home)}
 <main id="main">${body}</main>
-<footer><p>${esc(site.name)}, ${esc(site.location || '')}</p><p class="credits">Art: <a href="https://www.figma.com/community/file/1198749693280469639" ${ext}>Lorelei by Lisa Wischofsky</a> (CC0). Icons: Lorc and Delapouite, <a href="https://game-icons.net" ${ext}>game-icons.net</a> (<a href="https://creativecommons.org/licenses/by/3.0/" ${ext}>CC BY 3.0</a>).</p><p>${link(site.github, 'GitHub', '', 'github')}${link(site.linkedin, 'LinkedIn', '', 'linkedin')}</p></footer>
+<footer><p>${esc(site.name)}, ${esc(site.location || '')}</p><p class="credits">Icons: Lorc and Delapouite, <a href="https://game-icons.net" ${ext}>game-icons.net</a> (<a href="https://creativecommons.org/licenses/by/3.0/" ${ext}>CC BY 3.0</a>).</p><p>${link(site.github, 'GitHub', '', 'github')}${link(site.linkedin, 'LinkedIn', '', 'linkedin')}</p></footer>
 <div class="toast" role="alert" hidden><p></p><button type="button">Try again</button></div>
 </body></html>`;
 
@@ -138,7 +138,7 @@ const threadId = projects.length ? 'do' : 'work';
 const threads = services.length ? `<section id="${threadId}" class="select" aria-labelledby="do-h"><h2 id="do-h">Choose a thread</h2>
 <div class="select-box"><div class="picks" role="group" aria-label="What I do">${services.map((x, i) => `<button type="button" aria-pressed="${i === 0}" data-pick="${i}">${icon(x.icon)}<span>${esc(x.title)}</span></button>`).join('')}</div>
 <div class="panels">${services.map((x, i) => `<article class="panel" data-panel="${i}">${icon(x.icon, 'big')}<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${tags(list(x.tags))}</div></article>`).join('')}</div></div></section>` : '';
-const art = photo || '/art/portrait.svg';
+const art = photo || '/art/portrait.jpg';
 
 const home = `
 <section class="hero" aria-labelledby="name">
@@ -147,11 +147,12 @@ const home = `
 <p class="socials">${link(site.github, 'GitHub', '', 'github')}${link(site.linkedin, 'LinkedIn', '', 'linkedin')}${site.email ? `<a href="mailto:${esc(site.email)}">Email</a>` : ''}</p>
 <div class="hero-text"><h1 id="name"><span class="word">I am</span> <span class="word">${esc(site.shortName || site.name)}</span></h1><p class="role">${esc(site.role)}</p>
 <p class="actions"><a class="btn" href="#contact">Get in touch</a>${resume ? `<a class="btn ghost" href="${resume}" data-track="resume">Resume</a>` : ''}</p></div>
-<div class="art${photo ? ' photo' : ''}"><img src="${art}" width="${photo ? 640 : 980}" height="${photo ? 640 : 1180}" alt="${photo ? `Portrait of ${esc(site.name)}` : 'Illustrated portrait in dark round glasses'}" fetchpriority="high"></div>
+<div class="shape" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="art${photo ? ' photo' : ''}"><img src="${art}" width="${photo ? 640 : 720}" height="${photo ? 640 : 720}" alt="${photo ? `Portrait of ${esc(site.name)}` : 'Illustration of a figure with messy black hair, a brown jacket, red tie and a rose'}" fetchpriority="high"></div>
 <ul class="facts">${list(site.facts).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
 </section>
+<section id="about" class="about" aria-labelledby="about-h"><img class="pixel" src="/art/pixel.jpg" width="600" height="600" alt="Pixel art portrait with black hair, red eyes and a black vest" loading="lazy"><h2 id="about-h"><span>Designer</span> <span>&amp; Developer</span></h2>${site.about ? `<div class="prose">${paragraphs(site.about)}</div>` : ''}</section>
 ${tapeWords.length ? `<div class="tapes">${tapeRow('one', tapeWords)}${quotes.length ? tapeRow('two', quotes) : ''}</div>` : ''}
-<section id="about" class="about" aria-labelledby="about-h"><h2 id="about-h"><span>Designer</span> <span>&amp; Developer</span></h2>${site.about ? `<div class="prose">${paragraphs(site.about)}</div>` : ''}</section>
 ${threads}
 ${projects.length ? `<section id="work" aria-labelledby="work-h"><h2 id="work-h">Work</h2>
 <div class="filters" hidden><label>Search projects<input type="search" id="q" autocomplete="off"></label>
