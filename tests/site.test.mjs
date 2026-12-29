@@ -208,7 +208,7 @@ test('front introduces the owner, and threads can be chosen', async () => {
   assert.equal(await page.locator('.panel:visible').count(), 1);
   await page.getByRole('button', { name: 'Automation' }).click();
   assert.equal(await page.locator('.panel:visible h3').textContent(), 'Automation');
-  for (const file of ['portrait.jpg', 'pixel.jpg']) assert.equal((await page.request.get(`${base}/art/${file}`)).status(), 200, file);
+  for (const file of ['portrait.jpg', 'about.jpg']) assert.equal((await page.request.get(`${base}/art/${file}`)).status(), 200, file);
   await page.close();
 });
 

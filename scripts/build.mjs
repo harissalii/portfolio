@@ -156,7 +156,7 @@ ${life}
 <div class="art${photo ? ' photo' : ''}"><img src="${art}" width="${photo ? 640 : 720}" height="${photo ? 640 : 720}" alt="${photo ? `Portrait of ${esc(site.name)}` : 'Illustration of a figure with messy black hair, a brown jacket, red tie and a rose'}" fetchpriority="high"></div>
 <ul class="facts">${list(site.facts).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
 </section>
-<section id="about" class="about" aria-labelledby="about-h"><img class="pixel" src="/art/pixel.jpg" width="600" height="600" alt="Pixel art portrait with black hair, red eyes and a black vest" loading="lazy"><h2 id="about-h"><span>Designer</span> <span>&amp; Developer</span></h2>${site.about ? `<div class="prose">${paragraphs(site.about)}</div>` : ''}</section>
+<section id="about" class="about" aria-labelledby="about-h"><img class="avatar" src="/art/about.jpg" width="576" height="576" alt="Illustration of a figure with messy black hair, red eyes, a white shirt and a black vest" loading="lazy"><h2 id="about-h"><span>Designer</span> <span>&amp; Developer</span></h2>${site.about ? `<div class="prose">${paragraphs(site.about)}</div>` : ''}</section>
 ${tapeWords.length ? `<div class="tapes">${tapeRow('one', tapeWords)}${quotes.length ? tapeRow('two', quotes) : ''}</div>` : ''}
 ${threads}
 ${projects.length ? `<section id="work" aria-labelledby="work-h"><h2 id="work-h">Work</h2>
