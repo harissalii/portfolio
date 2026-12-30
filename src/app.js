@@ -23,12 +23,15 @@
 
   // Theme
   const theme = $('.theme-btn');
-  // Two looks: all red (default), or red with blue
-  const paintTheme = () => { theme.textContent = document.documentElement.dataset.theme === 'spidey' ? 'Red theme' : 'Blue theme'; };
+  // Three looks: red (default), red with blue, and white. The button names the next one.
+  const looks = ['', 'spidey', 'white'];
+  const names = ['Red theme', 'Blue theme', 'White theme'];
+  const nextLook = () => (looks.indexOf(document.documentElement.dataset.theme || '') + 1) % looks.length;
+  const paintTheme = () => { theme.textContent = names[nextLook()]; };
   theme.addEventListener('click', () => {
-    const spidey = document.documentElement.dataset.theme !== 'spidey';
-    document.documentElement.dataset.theme = spidey ? 'spidey' : '';
-    try { localStorage.setItem('theme', spidey ? 'spidey' : 'red'); } catch { /* storage blocked */ }
+    const look = looks[nextLook()];
+    document.documentElement.dataset.theme = look;
+    try { localStorage.setItem('theme', look || 'red'); } catch { /* storage blocked */ }
     paintTheme();
     dispatchEvent(new Event('resize'));
   });
