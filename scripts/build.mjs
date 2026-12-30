@@ -102,7 +102,7 @@ const nav = (home) => `<header class="bar"><a class="brand" href="/">${esc(site.
 <nav id="menu" aria-label="Main">
 <a href="${home}#work">Work</a><a href="${home}#about">About</a>${site.experience?.length ? `<a href="${home}#experience">Experience</a>` : ''}<a href="${home}#contact">Contact</a>
 ${resume ? `<a href="${resume}" data-track="resume">Resume</a>` : ''}
-<button class="theme-btn" type="button">Light mode</button><button class="motion-btn" type="button">Pause motion</button></nav></header>`;
+<button class="theme-btn" type="button">Blue theme</button><button class="motion-btn" type="button">Pause motion</button></nav></header>`;
 
 const page = ({ url, title, description, body, home = '/', image = '/og.png', noindex = false }) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -170,10 +170,8 @@ ${allSkills.length ? `<section class="skillweb" aria-labelledby="skills-h"><h2 i
 <div class="orbit">${[allSkills.slice(0, 7), allSkills.slice(7)].map((ring, i) => `<ul class="orbit-ring r${i + 1}">${ring.map((t) => `<li><span>${esc(t)}</span></li>`).join('')}</ul>`).join('')}<div class="core" aria-hidden="true">${spider}</div></div>
 <dl class="skills">${list(site.skills).map((g) => `<div class="glass"><dt>${esc(g.group)}</dt><dd>${tags(list(g.items))}</dd></div>`).join('')}</dl></section>` : ''}
 <section class="now" aria-label="Local time and notes">
-<div class="clock glass" data-zone="${esc(timezone)}"><h2>${esc((site.location || '').split(',')[0] || 'Local')} time</h2>
-<svg class="dial" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="${[...Array(12)].map((_, i) => { const a = (i * Math.PI) / 6; return `M${(50 + 40 * Math.sin(a)).toFixed(1)} ${(50 - 40 * Math.cos(a)).toFixed(1)}L${(50 + 45 * Math.sin(a)).toFixed(1)} ${(50 - 45 * Math.cos(a)).toFixed(1)}`; }).join('')}"/><line class="hh" x1="50" y1="50" x2="50" y2="26"/><line class="mh" x1="50" y1="50" x2="50" y2="14"/><line class="sh" x1="50" y1="56" x2="50" y2="10"/></svg>
-<p class="digital">--:--:--</p></div>
-<div class="calendar glass"><h2 class="month">Calendar</h2><table><thead><tr>${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<th scope="col">${d}</th>`).join('')}</tr></thead><tbody></tbody></table></div>
+<div class="when glass"><div class="clock" data-zone="${esc(timezone)}"><svg class="dial" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="${[...Array(12)].map((_, i) => { const a = (i * Math.PI) / 6; return `M${(50 + 40 * Math.sin(a)).toFixed(1)} ${(50 - 40 * Math.cos(a)).toFixed(1)}L${(50 + 45 * Math.sin(a)).toFixed(1)} ${(50 - 45 * Math.cos(a)).toFixed(1)}`; }).join('')}"/><line class="hh" x1="50" y1="50" x2="50" y2="26"/><line class="mh" x1="50" y1="50" x2="50" y2="14"/><line class="sh" x1="50" y1="56" x2="50" y2="10"/></svg><div><h2>${esc(site.clockLabel || `${(site.location || '').split(',')[0] || 'Local'} time`)}</h2><p class="digital">--:--:--</p><p class="zone">${esc(site.clockNote || timezone)}</p></div></div>
+<div class="calendar"><h2 class="month">Calendar</h2><table><thead><tr>${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<th scope="col">${d}</th>`).join('')}</tr></thead><tbody></tbody></table></div></div>
 ${quotes.length ? `<figure class="quote glass" data-quotes="${esc(JSON.stringify(quotes))}">${spider}<blockquote>${esc(quotes[0])}</blockquote><button type="button" class="btn ghost">Next line</button></figure>` : ''}
 </section>
 ${site.experience?.length ? `<section id="experience" aria-labelledby="exp-h"><h2 id="exp-h">Experience</h2><ol class="timeline">${site.experience.map((e) => `<li><p class="period">${esc(e.period)}</p><div><h3>${esc(e.title)}, ${esc(e.place)}</h3><p>${esc(e.summary)}</p></div></li>`).join('')}</ol></section>` : ''}

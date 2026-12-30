@@ -123,5 +123,7 @@
     "Freelance",
     "Robotics and automation",
     "AI agents and APIs"
-  ]
+  ],
+  "clockLabel": "Pakistan Standard Time",
+  "clockNote": "Karachi and Islamabad, UTC+5"
 }

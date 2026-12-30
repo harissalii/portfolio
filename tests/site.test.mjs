@@ -237,3 +237,18 @@ test('with reduced motion the page stays still until the visitor presses Play', 
   assert.equal(await page.locator('.crawler.c1').isVisible(), true);
   await page.close();
 });
+
+test('the theme button switches between red and red-and-blue, and is remembered', async () => {
+  const page = await open();
+  const theme = () => page.locator('html').getAttribute('data-theme');
+  const hero = () => page.locator('.hero').evaluate((el) => getComputedStyle(el).backgroundImage);
+  const red = await hero();
+  await page.getByRole('button', { name: 'Blue theme' }).click();
+  assert.equal(await theme(), 'spidey');
+  assert.notEqual(await hero(), red);
+  await page.reload();
+  assert.equal(await theme(), 'spidey');
+  await page.getByRole('button', { name: 'Red theme' }).click();
+  assert.equal(await hero(), red);
+  await page.close();
+});

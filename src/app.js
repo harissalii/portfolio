@@ -23,11 +23,12 @@
 
   // Theme
   const theme = $('.theme-btn');
-  const paintTheme = () => { theme.textContent = document.documentElement.dataset.theme === 'light' ? 'Dark mode' : 'Light mode'; };
+  // Two looks: all red (default), or red with blue
+  const paintTheme = () => { theme.textContent = document.documentElement.dataset.theme === 'spidey' ? 'Red theme' : 'Blue theme'; };
   theme.addEventListener('click', () => {
-    const light = document.documentElement.dataset.theme !== 'light';
-    document.documentElement.dataset.theme = light ? 'light' : '';
-    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch { /* storage blocked */ }
+    const spidey = document.documentElement.dataset.theme !== 'spidey';
+    document.documentElement.dataset.theme = spidey ? 'spidey' : '';
+    try { localStorage.setItem('theme', spidey ? 'spidey' : 'red'); } catch { /* storage blocked */ }
     paintTheme();
     dispatchEvent(new Event('resize'));
   });
