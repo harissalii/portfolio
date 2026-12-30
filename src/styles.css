@@ -407,13 +407,14 @@ section > h2::after { background: linear-gradient(90deg, #e2142d, var(--rim)); }
 footer { background: #0b0609; margin-top: 80px; position: relative; box-shadow: 0 0 0 100vmax #0b0609; clip-path: inset(-80px -100vmax 0); }
 footer::before { content: ''; position: absolute; left: calc(50% - 50vw); width: 100vw; bottom: 100%; height: 80px; background: url('/art/spikes.svg') bottom / 100% 100% no-repeat; }
 /* red with blue */
-[data-theme='spidey'] .hero { background: linear-gradient(111deg, #1746c9 0 43%, #05060d 43% 44.2%, #3d7bff 44.2% 45%, #05060d 45% 45.6%, #5f0203 45.6%); }
+/* crimson all over, shaded navy and blue from the corners; the middle stays #5f0203 to match the portrait's own box */
+[data-theme='spidey'] .hero { background: radial-gradient(ellipse 75% 90% at 0% 0%, rgba(35, 85, 225, .55), transparent 70%),
+  radial-gradient(ellipse 60% 55% at 0% 100%, rgba(9, 11, 30, .9), transparent 75%),
+  radial-gradient(ellipse 40% 60% at 100% 0%, rgba(9, 11, 30, .75), transparent 75%),
+  linear-gradient(111deg, rgba(9, 11, 30, .6), transparent 45%), #5f0203; }
 [data-theme='spidey'] .web { --strand-one: #05060d; --strand-two: #6f9bff; }
 [data-theme='spidey'] .panel { background: linear-gradient(112deg, rgba(208, 17, 40, .92) 0 38%, #05060d 38% 40%, rgba(35, 90, 230, .82) 40% 62%, rgba(30, 45, 72, .55) 62%); }
 [data-theme='spidey'] .tape:nth-child(2) { background: #2457d6; color: #fff; }
 [data-theme='spidey'] .about > h2 span:first-child { text-shadow: 6px 6px 0 #e2142d, -5px -4px 0 #3d7bff; }
 [data-theme='spidey'] .about > h2 span:last-child { text-shadow: 6px 6px 0 #1746c9; }
 [data-theme='spidey'] .dial circle { stroke: #3d7bff; }
-/* phones: the split sits just above the portrait, whose own red box must not cross it */
-@media (max-width: 1023px) { [data-theme='spidey'] .hero { --split: calc(100% - min(84vw, max(144px, 100svh - 524px)) - 126px);
-  background: linear-gradient(177deg, #1746c9 0 var(--split), #05060d var(--split) calc(var(--split) + 6px), #3d7bff calc(var(--split) + 6px) calc(var(--split) + 10px), #05060d calc(var(--split) + 10px) calc(var(--split) + 14px), #5f0203 calc(var(--split) + 14px)); } }
