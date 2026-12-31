@@ -238,7 +238,7 @@ test('with reduced motion the page stays still until the visitor presses Play', 
   await page.close();
 });
 
-test('the theme button cycles red, red-and-blue and white, and is remembered', async () => {
+test('the theme button cycles red, red-and-blue and pink, and is remembered', async () => {
   const page = await open();
   const theme = () => page.locator('html').getAttribute('data-theme');
   const hero = () => page.locator('.hero').evaluate((el) => getComputedStyle(el).backgroundImage);
@@ -247,7 +247,7 @@ test('the theme button cycles red, red-and-blue and white, and is remembered', a
   assert.equal(await theme(), 'spidey');
   const blue = await hero();
   assert.notEqual(blue, red);
-  await page.getByRole('button', { name: 'White theme' }).click();
+  await page.getByRole('button', { name: 'Pink theme' }).click();
   await page.reload();
   assert.equal(await theme(), 'white');
   assert.notEqual(await hero(), blue);

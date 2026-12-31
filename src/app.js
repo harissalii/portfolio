@@ -23,9 +23,9 @@
 
   // Theme
   const theme = $('.theme-btn');
-  // Three looks: red (default), red with blue, and white. The button names the next one.
+  // Three looks: red (default), red with blue, and pink with white. The button names the next one.
   const looks = ['', 'spidey', 'white'];
-  const names = ['Red theme', 'Blue theme', 'White theme'];
+  const names = ['Red theme', 'Blue theme', 'Pink theme'];
   const nextLook = () => (looks.indexOf(document.documentElement.dataset.theme || '') + 1) % looks.length;
   const paintTheme = () => { theme.textContent = names[nextLook()]; };
   theme.addEventListener('click', () => {
